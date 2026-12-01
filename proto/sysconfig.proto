@@ -71,6 +71,8 @@ message L8SysConfig {
   string discovery_dns_name = 20;
   // Chat Datastore config
   L8DataStoreConfig chat_store_config = 21;
+  // The replica number of this node, empty when it has none
+  string replica = 22;
 }
 
 message L8LogConfig {

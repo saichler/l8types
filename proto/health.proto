@@ -72,6 +72,9 @@ message L8Health {
   bytes pprof_cpu = 10;
   // Flag to collect mem data
   bool pprof_collect = 11;
+  // The replica number of the node, empty when it has none. It is a string
+  // because PATCH skips zero values, so a numeric 0 would look like "not set".
+  string replica = 12;
 }
 
 // L8HealthStats contains performance and resource usage statistics.
