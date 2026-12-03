@@ -43,6 +43,7 @@ type ServiceLevelAgreement struct {
 	// Transaction and replication configuration
 	voter            bool // True if this service participates in voting
 	transactional    bool // True if operations are transactional
+	transactionalSet bool // True once SetTransactional was called
 	replication      bool // True if data is replicated
 	replicationCount int  // Number of replicas to maintain
 
@@ -175,6 +176,13 @@ func (this *ServiceLevelAgreement) Transactional() bool {
 
 func (this *ServiceLevelAgreement) SetTransactional(transactional bool) {
 	this.transactional = transactional
+	this.transactionalSet = true
+}
+
+// TransactionalSet reports whether SetTransactional was called, so a handler that is
+// transactional by default can tell "left unset" from an explicit false.
+func (this *ServiceLevelAgreement) TransactionalSet() bool {
+	return this.transactionalSet
 }
 
 func (this *ServiceLevelAgreement) Replication() bool {
