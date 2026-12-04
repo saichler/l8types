@@ -45,4 +45,7 @@ extend google.protobuf.FieldOptions {
   bool  always_full    = 50813;
   // The chat agent never sends this field's value to the LLM in clear text.
   bool  aimask         = 50814;
+  // Live state, kept in the cache and the replicas: the ORM never writes it to
+  // the database. Its column stays, always empty.
+  bool  operational    = 50815;
 }

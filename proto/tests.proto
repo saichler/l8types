@@ -99,3 +99,38 @@ message TestDecoratedMissingPosition {
   string first = 1 [(l8reflect.primary_key) = 1];
   string third = 2 [(l8reflect.primary_key) = 3];
 }
+
+// Operational fields: a scalar, a nested message and a map on the root, and
+// an operational field inside a plain nested message, list and map.
+message TestOperationalList {
+  repeated TestOperational list = 1;
+  l8api.L8MetaData metadata = 2;
+}
+
+message TestOperational {
+  string operational_id = 1 [(l8reflect.primary_key) = 1];
+  string name = 2;
+  string status = 3 [(l8reflect.operational) = true];
+  int64 load = 4 [(l8reflect.operational) = true];
+  TestOperationalSub live = 5 [(l8reflect.operational) = true];
+  map<string, int64> counters = 6 [(l8reflect.operational) = true];
+  TestOperationalSub info = 7;
+  repeated TestOperationalSub items = 8;
+  map<string, TestOperationalSub> item_map = 9;
+}
+
+message TestOperationalSub {
+  string sub_id = 1 [(l8reflect.primary_key) = 1];
+  string value = 2;
+  int32 state = 3 [(l8reflect.operational) = true];
+}
+
+// Invalid models: an operational key field and an operational time series.
+message TestOperationalKey {
+  string key_id = 1 [(l8reflect.primary_key) = 1, (l8reflect.operational) = true];
+}
+
+message TestOperationalTs {
+  string ts_id = 1 [(l8reflect.primary_key) = 1];
+  repeated l8api.L8TimeSeriesPoint cpu = 2 [(l8reflect.operational) = true];
+}

@@ -98,3 +98,36 @@ func TestDecoratorTypeEnum(t *testing.T) {
 		t.Fatal("expected Invalid = 0")
 	}
 }
+
+func TestOperationalOptionInBindings(t *testing.T) {
+	m := &testtypes.TestOperational{}
+	cases := []struct {
+		field string
+		want  bool
+	}{
+		{"status", true},
+		{"load", true},
+		{"live", true},
+		{"counters", true},
+		{"info", false},
+		{"items", false},
+		{"item_map", false},
+	}
+	for _, c := range cases {
+		opts := fieldOptions(t, m, c.field)
+		got := opts != nil && proto.GetExtension(opts, l8reflect.E_Operational).(bool)
+		if got != c.want {
+			t.Fatalf("%s: expected operational %v, got %v", c.field, c.want, got)
+		}
+	}
+	if !proto.GetExtension(fieldOptions(t, &testtypes.TestOperationalSub{}, "state"), l8reflect.E_Operational).(bool) {
+		t.Fatal("TestOperationalSub.state is not operational")
+	}
+	key := fieldOptions(t, &testtypes.TestOperationalKey{}, "key_id")
+	if proto.GetExtension(key, l8reflect.E_PrimaryKey).(int32) != 1 || !proto.GetExtension(key, l8reflect.E_Operational).(bool) {
+		t.Fatal("TestOperationalKey.key_id should be primary key 1 and operational")
+	}
+	if l8reflect.L8DecoratorType_Operational != 11 {
+		t.Fatalf("expected Operational = 11, got %d", l8reflect.L8DecoratorType_Operational)
+	}
+}

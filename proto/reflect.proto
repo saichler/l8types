@@ -84,4 +84,6 @@ enum L8DecoratorType {
   AlwaysFull = 9;
   // Never sent to the LLM in clear text by the chat agent
   Aimask = 10;
+  // Live state, never written to the database by the ORM
+  Operational = 11;
 }

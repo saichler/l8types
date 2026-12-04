@@ -767,6 +767,340 @@ func (x *TestDecoratedMissingPosition) GetThird() string {
 	return ""
 }
 
+// Operational fields: a scalar, a nested message and a map on the root, and
+// an operational field inside a plain nested message, list and map.
+type TestOperationalList struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	List     []*TestOperational `protobuf:"bytes,1,rep,name=list,proto3" json:"list,omitempty"`
+	Metadata *l8api.L8MetaData  `protobuf:"bytes,2,opt,name=metadata,proto3" json:"metadata,omitempty"`
+}
+
+func (x *TestOperationalList) Reset() {
+	*x = TestOperationalList{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_tests_proto_msgTypes[9]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *TestOperationalList) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TestOperationalList) ProtoMessage() {}
+
+func (x *TestOperationalList) ProtoReflect() protoreflect.Message {
+	mi := &file_tests_proto_msgTypes[9]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TestOperationalList.ProtoReflect.Descriptor instead.
+func (*TestOperationalList) Descriptor() ([]byte, []int) {
+	return file_tests_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *TestOperationalList) GetList() []*TestOperational {
+	if x != nil {
+		return x.List
+	}
+	return nil
+}
+
+func (x *TestOperationalList) GetMetadata() *l8api.L8MetaData {
+	if x != nil {
+		return x.Metadata
+	}
+	return nil
+}
+
+type TestOperational struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	OperationalId string                         `protobuf:"bytes,1,opt,name=operational_id,json=operationalId,proto3" json:"operational_id,omitempty"`
+	Name          string                         `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Status        string                         `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
+	Load          int64                          `protobuf:"varint,4,opt,name=load,proto3" json:"load,omitempty"`
+	Live          *TestOperationalSub            `protobuf:"bytes,5,opt,name=live,proto3" json:"live,omitempty"`
+	Counters      map[string]int64               `protobuf:"bytes,6,rep,name=counters,proto3" json:"counters,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"varint,2,opt,name=value,proto3"`
+	Info          *TestOperationalSub            `protobuf:"bytes,7,opt,name=info,proto3" json:"info,omitempty"`
+	Items         []*TestOperationalSub          `protobuf:"bytes,8,rep,name=items,proto3" json:"items,omitempty"`
+	ItemMap       map[string]*TestOperationalSub `protobuf:"bytes,9,rep,name=item_map,json=itemMap,proto3" json:"item_map,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
+}
+
+func (x *TestOperational) Reset() {
+	*x = TestOperational{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_tests_proto_msgTypes[10]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *TestOperational) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TestOperational) ProtoMessage() {}
+
+func (x *TestOperational) ProtoReflect() protoreflect.Message {
+	mi := &file_tests_proto_msgTypes[10]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TestOperational.ProtoReflect.Descriptor instead.
+func (*TestOperational) Descriptor() ([]byte, []int) {
+	return file_tests_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *TestOperational) GetOperationalId() string {
+	if x != nil {
+		return x.OperationalId
+	}
+	return ""
+}
+
+func (x *TestOperational) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *TestOperational) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *TestOperational) GetLoad() int64 {
+	if x != nil {
+		return x.Load
+	}
+	return 0
+}
+
+func (x *TestOperational) GetLive() *TestOperationalSub {
+	if x != nil {
+		return x.Live
+	}
+	return nil
+}
+
+func (x *TestOperational) GetCounters() map[string]int64 {
+	if x != nil {
+		return x.Counters
+	}
+	return nil
+}
+
+func (x *TestOperational) GetInfo() *TestOperationalSub {
+	if x != nil {
+		return x.Info
+	}
+	return nil
+}
+
+func (x *TestOperational) GetItems() []*TestOperationalSub {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *TestOperational) GetItemMap() map[string]*TestOperationalSub {
+	if x != nil {
+		return x.ItemMap
+	}
+	return nil
+}
+
+type TestOperationalSub struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	SubId string `protobuf:"bytes,1,opt,name=sub_id,json=subId,proto3" json:"sub_id,omitempty"`
+	Value string `protobuf:"bytes,2,opt,name=value,proto3" json:"value,omitempty"`
+	State int32  `protobuf:"varint,3,opt,name=state,proto3" json:"state,omitempty"`
+}
+
+func (x *TestOperationalSub) Reset() {
+	*x = TestOperationalSub{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_tests_proto_msgTypes[11]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *TestOperationalSub) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TestOperationalSub) ProtoMessage() {}
+
+func (x *TestOperationalSub) ProtoReflect() protoreflect.Message {
+	mi := &file_tests_proto_msgTypes[11]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TestOperationalSub.ProtoReflect.Descriptor instead.
+func (*TestOperationalSub) Descriptor() ([]byte, []int) {
+	return file_tests_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *TestOperationalSub) GetSubId() string {
+	if x != nil {
+		return x.SubId
+	}
+	return ""
+}
+
+func (x *TestOperationalSub) GetValue() string {
+	if x != nil {
+		return x.Value
+	}
+	return ""
+}
+
+func (x *TestOperationalSub) GetState() int32 {
+	if x != nil {
+		return x.State
+	}
+	return 0
+}
+
+// Invalid models: an operational key field and an operational time series.
+type TestOperationalKey struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	KeyId string `protobuf:"bytes,1,opt,name=key_id,json=keyId,proto3" json:"key_id,omitempty"`
+}
+
+func (x *TestOperationalKey) Reset() {
+	*x = TestOperationalKey{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_tests_proto_msgTypes[12]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *TestOperationalKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TestOperationalKey) ProtoMessage() {}
+
+func (x *TestOperationalKey) ProtoReflect() protoreflect.Message {
+	mi := &file_tests_proto_msgTypes[12]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TestOperationalKey.ProtoReflect.Descriptor instead.
+func (*TestOperationalKey) Descriptor() ([]byte, []int) {
+	return file_tests_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *TestOperationalKey) GetKeyId() string {
+	if x != nil {
+		return x.KeyId
+	}
+	return ""
+}
+
+type TestOperationalTs struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	TsId string                     `protobuf:"bytes,1,opt,name=ts_id,json=tsId,proto3" json:"ts_id,omitempty"`
+	Cpu  []*l8api.L8TimeSeriesPoint `protobuf:"bytes,2,rep,name=cpu,proto3" json:"cpu,omitempty"`
+}
+
+func (x *TestOperationalTs) Reset() {
+	*x = TestOperationalTs{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_tests_proto_msgTypes[13]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *TestOperationalTs) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TestOperationalTs) ProtoMessage() {}
+
+func (x *TestOperationalTs) ProtoReflect() protoreflect.Message {
+	mi := &file_tests_proto_msgTypes[13]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TestOperationalTs.ProtoReflect.Descriptor instead.
+func (*TestOperationalTs) Descriptor() ([]byte, []int) {
+	return file_tests_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *TestOperationalTs) GetTsId() string {
+	if x != nil {
+		return x.TsId
+	}
+	return ""
+}
+
+func (x *TestOperationalTs) GetCpu() []*l8api.L8TimeSeriesPoint {
+	if x != nil {
+		return x.Cpu
+	}
+	return nil
+}
+
 var File_tests_proto protoreflect.FileDescriptor
 
 var file_tests_proto_rawDesc = []byte{
@@ -926,13 +1260,72 @@ var file_tests_proto_rawDesc = []byte{
 	0x72, 0x73, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x42, 0x04, 0xd0, 0xe7, 0x18, 0x01, 0x52,
 	0x05, 0x66, 0x69, 0x72, 0x73, 0x74, 0x12, 0x1a, 0x0a, 0x05, 0x74, 0x68, 0x69, 0x72, 0x64, 0x18,
 	0x02, 0x20, 0x01, 0x28, 0x09, 0x42, 0x04, 0xd0, 0xe7, 0x18, 0x03, 0x52, 0x05, 0x74, 0x68, 0x69,
-	0x72, 0x64, 0x2a, 0x38, 0x0a, 0x08, 0x54, 0x65, 0x73, 0x74, 0x45, 0x6e, 0x75, 0x6d, 0x12, 0x10,
-	0x0a, 0x0c, 0x56, 0x61, 0x6c, 0x75, 0x65, 0x49, 0x6e, 0x76, 0x61, 0x6c, 0x69, 0x64, 0x10, 0x00,
-	0x12, 0x0c, 0x0a, 0x08, 0x56, 0x61, 0x6c, 0x75, 0x65, 0x4f, 0x6e, 0x65, 0x10, 0x01, 0x12, 0x0c,
-	0x0a, 0x08, 0x56, 0x61, 0x6c, 0x75, 0x65, 0x54, 0x77, 0x6f, 0x10, 0x02, 0x42, 0x28, 0x0a, 0x10,
-	0x63, 0x6f, 0x6d, 0x2e, 0x73, 0x68, 0x61, 0x72, 0x65, 0x64, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x73,
-	0x42, 0x05, 0x54, 0x65, 0x73, 0x74, 0x73, 0x50, 0x01, 0x5a, 0x0b, 0x2e, 0x2f, 0x74, 0x65, 0x73,
-	0x74, 0x74, 0x79, 0x70, 0x65, 0x73, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x72, 0x64, 0x22, 0x70, 0x0a, 0x13, 0x54, 0x65, 0x73, 0x74, 0x4f, 0x70, 0x65, 0x72, 0x61, 0x74,
+	0x69, 0x6f, 0x6e, 0x61, 0x6c, 0x4c, 0x69, 0x73, 0x74, 0x12, 0x2a, 0x0a, 0x04, 0x6c, 0x69, 0x73,
+	0x74, 0x18, 0x01, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x16, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x73, 0x2e,
+	0x54, 0x65, 0x73, 0x74, 0x4f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x61, 0x6c, 0x52,
+	0x04, 0x6c, 0x69, 0x73, 0x74, 0x12, 0x2d, 0x0a, 0x08, 0x6d, 0x65, 0x74, 0x61, 0x64, 0x61, 0x74,
+	0x61, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x11, 0x2e, 0x6c, 0x38, 0x61, 0x70, 0x69, 0x2e,
+	0x4c, 0x38, 0x4d, 0x65, 0x74, 0x61, 0x44, 0x61, 0x74, 0x61, 0x52, 0x08, 0x6d, 0x65, 0x74, 0x61,
+	0x64, 0x61, 0x74, 0x61, 0x22, 0xbb, 0x04, 0x0a, 0x0f, 0x54, 0x65, 0x73, 0x74, 0x4f, 0x70, 0x65,
+	0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x61, 0x6c, 0x12, 0x2b, 0x0a, 0x0e, 0x6f, 0x70, 0x65, 0x72,
+	0x61, 0x74, 0x69, 0x6f, 0x6e, 0x61, 0x6c, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09,
+	0x42, 0x04, 0xd0, 0xe7, 0x18, 0x01, 0x52, 0x0d, 0x6f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69, 0x6f,
+	0x6e, 0x61, 0x6c, 0x49, 0x64, 0x12, 0x12, 0x0a, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x02, 0x20,
+	0x01, 0x28, 0x09, 0x52, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x12, 0x1c, 0x0a, 0x06, 0x73, 0x74, 0x61,
+	0x74, 0x75, 0x73, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x42, 0x04, 0xf8, 0xe7, 0x18, 0x01, 0x52,
+	0x06, 0x73, 0x74, 0x61, 0x74, 0x75, 0x73, 0x12, 0x18, 0x0a, 0x04, 0x6c, 0x6f, 0x61, 0x64, 0x18,
+	0x04, 0x20, 0x01, 0x28, 0x03, 0x42, 0x04, 0xf8, 0xe7, 0x18, 0x01, 0x52, 0x04, 0x6c, 0x6f, 0x61,
+	0x64, 0x12, 0x33, 0x0a, 0x04, 0x6c, 0x69, 0x76, 0x65, 0x18, 0x05, 0x20, 0x01, 0x28, 0x0b, 0x32,
+	0x19, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x73, 0x2e, 0x54, 0x65, 0x73, 0x74, 0x4f, 0x70, 0x65, 0x72,
+	0x61, 0x74, 0x69, 0x6f, 0x6e, 0x61, 0x6c, 0x53, 0x75, 0x62, 0x42, 0x04, 0xf8, 0xe7, 0x18, 0x01,
+	0x52, 0x04, 0x6c, 0x69, 0x76, 0x65, 0x12, 0x46, 0x0a, 0x08, 0x63, 0x6f, 0x75, 0x6e, 0x74, 0x65,
+	0x72, 0x73, 0x18, 0x06, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x24, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x73,
+	0x2e, 0x54, 0x65, 0x73, 0x74, 0x4f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x61, 0x6c,
+	0x2e, 0x43, 0x6f, 0x75, 0x6e, 0x74, 0x65, 0x72, 0x73, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x42, 0x04,
+	0xf8, 0xe7, 0x18, 0x01, 0x52, 0x08, 0x63, 0x6f, 0x75, 0x6e, 0x74, 0x65, 0x72, 0x73, 0x12, 0x2d,
+	0x0a, 0x04, 0x69, 0x6e, 0x66, 0x6f, 0x18, 0x07, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x74,
+	0x65, 0x73, 0x74, 0x73, 0x2e, 0x54, 0x65, 0x73, 0x74, 0x4f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69,
+	0x6f, 0x6e, 0x61, 0x6c, 0x53, 0x75, 0x62, 0x52, 0x04, 0x69, 0x6e, 0x66, 0x6f, 0x12, 0x2f, 0x0a,
+	0x05, 0x69, 0x74, 0x65, 0x6d, 0x73, 0x18, 0x08, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x74,
+	0x65, 0x73, 0x74, 0x73, 0x2e, 0x54, 0x65, 0x73, 0x74, 0x4f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69,
+	0x6f, 0x6e, 0x61, 0x6c, 0x53, 0x75, 0x62, 0x52, 0x05, 0x69, 0x74, 0x65, 0x6d, 0x73, 0x12, 0x3e,
+	0x0a, 0x08, 0x69, 0x74, 0x65, 0x6d, 0x5f, 0x6d, 0x61, 0x70, 0x18, 0x09, 0x20, 0x03, 0x28, 0x0b,
+	0x32, 0x23, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x73, 0x2e, 0x54, 0x65, 0x73, 0x74, 0x4f, 0x70, 0x65,
+	0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x61, 0x6c, 0x2e, 0x49, 0x74, 0x65, 0x6d, 0x4d, 0x61, 0x70,
+	0x45, 0x6e, 0x74, 0x72, 0x79, 0x52, 0x07, 0x69, 0x74, 0x65, 0x6d, 0x4d, 0x61, 0x70, 0x1a, 0x3b,
+	0x0a, 0x0d, 0x43, 0x6f, 0x75, 0x6e, 0x74, 0x65, 0x72, 0x73, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x12,
+	0x10, 0x0a, 0x03, 0x6b, 0x65, 0x79, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x03, 0x6b, 0x65,
+	0x79, 0x12, 0x14, 0x0a, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x03,
+	0x52, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x3a, 0x02, 0x38, 0x01, 0x1a, 0x55, 0x0a, 0x0c, 0x49,
+	0x74, 0x65, 0x6d, 0x4d, 0x61, 0x70, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x12, 0x10, 0x0a, 0x03, 0x6b,
+	0x65, 0x79, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x03, 0x6b, 0x65, 0x79, 0x12, 0x2f, 0x0a,
+	0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x74,
+	0x65, 0x73, 0x74, 0x73, 0x2e, 0x54, 0x65, 0x73, 0x74, 0x4f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69,
+	0x6f, 0x6e, 0x61, 0x6c, 0x53, 0x75, 0x62, 0x52, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x3a, 0x02,
+	0x38, 0x01, 0x22, 0x63, 0x0a, 0x12, 0x54, 0x65, 0x73, 0x74, 0x4f, 0x70, 0x65, 0x72, 0x61, 0x74,
+	0x69, 0x6f, 0x6e, 0x61, 0x6c, 0x53, 0x75, 0x62, 0x12, 0x1b, 0x0a, 0x06, 0x73, 0x75, 0x62, 0x5f,
+	0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x42, 0x04, 0xd0, 0xe7, 0x18, 0x01, 0x52, 0x05,
+	0x73, 0x75, 0x62, 0x49, 0x64, 0x12, 0x14, 0x0a, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x18, 0x02,
+	0x20, 0x01, 0x28, 0x09, 0x52, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x12, 0x1a, 0x0a, 0x05, 0x73,
+	0x74, 0x61, 0x74, 0x65, 0x18, 0x03, 0x20, 0x01, 0x28, 0x05, 0x42, 0x04, 0xf8, 0xe7, 0x18, 0x01,
+	0x52, 0x05, 0x73, 0x74, 0x61, 0x74, 0x65, 0x22, 0x35, 0x0a, 0x12, 0x54, 0x65, 0x73, 0x74, 0x4f,
+	0x70, 0x65, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x61, 0x6c, 0x4b, 0x65, 0x79, 0x12, 0x1f, 0x0a,
+	0x06, 0x6b, 0x65, 0x79, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x42, 0x08, 0xd0,
+	0xe7, 0x18, 0x01, 0xf8, 0xe7, 0x18, 0x01, 0x52, 0x05, 0x6b, 0x65, 0x79, 0x49, 0x64, 0x22, 0x60,
+	0x0a, 0x11, 0x54, 0x65, 0x73, 0x74, 0x4f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x61,
+	0x6c, 0x54, 0x73, 0x12, 0x19, 0x0a, 0x05, 0x74, 0x73, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01,
+	0x28, 0x09, 0x42, 0x04, 0xd0, 0xe7, 0x18, 0x01, 0x52, 0x04, 0x74, 0x73, 0x49, 0x64, 0x12, 0x30,
+	0x0a, 0x03, 0x63, 0x70, 0x75, 0x18, 0x02, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x18, 0x2e, 0x6c, 0x38,
+	0x61, 0x70, 0x69, 0x2e, 0x4c, 0x38, 0x54, 0x69, 0x6d, 0x65, 0x53, 0x65, 0x72, 0x69, 0x65, 0x73,
+	0x50, 0x6f, 0x69, 0x6e, 0x74, 0x42, 0x04, 0xf8, 0xe7, 0x18, 0x01, 0x52, 0x03, 0x63, 0x70, 0x75,
+	0x2a, 0x38, 0x0a, 0x08, 0x54, 0x65, 0x73, 0x74, 0x45, 0x6e, 0x75, 0x6d, 0x12, 0x10, 0x0a, 0x0c,
+	0x56, 0x61, 0x6c, 0x75, 0x65, 0x49, 0x6e, 0x76, 0x61, 0x6c, 0x69, 0x64, 0x10, 0x00, 0x12, 0x0c,
+	0x0a, 0x08, 0x56, 0x61, 0x6c, 0x75, 0x65, 0x4f, 0x6e, 0x65, 0x10, 0x01, 0x12, 0x0c, 0x0a, 0x08,
+	0x56, 0x61, 0x6c, 0x75, 0x65, 0x54, 0x77, 0x6f, 0x10, 0x02, 0x42, 0x28, 0x0a, 0x10, 0x63, 0x6f,
+	0x6d, 0x2e, 0x73, 0x68, 0x61, 0x72, 0x65, 0x64, 0x2e, 0x74, 0x65, 0x73, 0x74, 0x73, 0x42, 0x05,
+	0x54, 0x65, 0x73, 0x74, 0x73, 0x50, 0x01, 0x5a, 0x0b, 0x2e, 0x2f, 0x74, 0x65, 0x73, 0x74, 0x74,
+	0x79, 0x70, 0x65, 0x73, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -948,7 +1341,7 @@ func file_tests_proto_rawDescGZIP() []byte {
 }
 
 var file_tests_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_tests_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
+var file_tests_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
 var file_tests_proto_goTypes = []interface{}{
 	(TestEnum)(0),                         // 0: tests.TestEnum
 	(*TestProtoList)(nil),                 // 1: tests.TestProtoList
@@ -960,42 +1353,59 @@ var file_tests_proto_goTypes = []interface{}{
 	(*TestDecoratedSub)(nil),              // 7: tests.TestDecoratedSub
 	(*TestDecoratedRepeatedPosition)(nil), // 8: tests.TestDecoratedRepeatedPosition
 	(*TestDecoratedMissingPosition)(nil),  // 9: tests.TestDecoratedMissingPosition
-	nil,                                   // 10: tests.TestProto.MyString2StringMapEntry
-	nil,                                   // 11: tests.TestProto.MyInt32ToInt64MapEntry
-	nil,                                   // 12: tests.TestProto.MyString2ModelMapEntry
-	nil,                                   // 13: tests.TestProtoSub.MySubsEntry
-	nil,                                   // 14: tests.TestProtoSubSub.Int32MapEntry
-	nil,                                   // 15: tests.TestDecorated.LabelsEntry
-	nil,                                   // 16: tests.TestDecorated.SubMapEntry
-	nil,                                   // 17: tests.TestDecoratedSub.TagsEntry
-	(*l8api.L8MetaData)(nil),              // 18: l8api.L8MetaData
+	(*TestOperationalList)(nil),           // 10: tests.TestOperationalList
+	(*TestOperational)(nil),               // 11: tests.TestOperational
+	(*TestOperationalSub)(nil),            // 12: tests.TestOperationalSub
+	(*TestOperationalKey)(nil),            // 13: tests.TestOperationalKey
+	(*TestOperationalTs)(nil),             // 14: tests.TestOperationalTs
+	nil,                                   // 15: tests.TestProto.MyString2StringMapEntry
+	nil,                                   // 16: tests.TestProto.MyInt32ToInt64MapEntry
+	nil,                                   // 17: tests.TestProto.MyString2ModelMapEntry
+	nil,                                   // 18: tests.TestProtoSub.MySubsEntry
+	nil,                                   // 19: tests.TestProtoSubSub.Int32MapEntry
+	nil,                                   // 20: tests.TestDecorated.LabelsEntry
+	nil,                                   // 21: tests.TestDecorated.SubMapEntry
+	nil,                                   // 22: tests.TestDecoratedSub.TagsEntry
+	nil,                                   // 23: tests.TestOperational.CountersEntry
+	nil,                                   // 24: tests.TestOperational.ItemMapEntry
+	(*l8api.L8MetaData)(nil),              // 25: l8api.L8MetaData
+	(*l8api.L8TimeSeriesPoint)(nil),       // 26: l8api.L8TimeSeriesPoint
 }
 var file_tests_proto_depIdxs = []int32{
 	2,  // 0: tests.TestProtoList.list:type_name -> tests.TestProto
-	18, // 1: tests.TestProtoList.metadata:type_name -> l8api.L8MetaData
+	25, // 1: tests.TestProtoList.metadata:type_name -> l8api.L8MetaData
 	3,  // 2: tests.TestProto.mySingle:type_name -> tests.TestProtoSub
 	3,  // 3: tests.TestProto.myModelSlice:type_name -> tests.TestProtoSub
-	10, // 4: tests.TestProto.MyString2StringMap:type_name -> tests.TestProto.MyString2StringMapEntry
-	11, // 5: tests.TestProto.MyInt32ToInt64Map:type_name -> tests.TestProto.MyInt32ToInt64MapEntry
-	12, // 6: tests.TestProto.MyString2ModelMap:type_name -> tests.TestProto.MyString2ModelMapEntry
+	15, // 4: tests.TestProto.MyString2StringMap:type_name -> tests.TestProto.MyString2StringMapEntry
+	16, // 5: tests.TestProto.MyInt32ToInt64Map:type_name -> tests.TestProto.MyInt32ToInt64MapEntry
+	17, // 6: tests.TestProto.MyString2ModelMap:type_name -> tests.TestProto.MyString2ModelMapEntry
 	0,  // 7: tests.TestProto.myEnum:type_name -> tests.TestEnum
-	13, // 8: tests.TestProtoSub.mySubs:type_name -> tests.TestProtoSub.MySubsEntry
-	14, // 9: tests.TestProtoSubSub.int32Map:type_name -> tests.TestProtoSubSub.Int32MapEntry
+	18, // 8: tests.TestProtoSub.mySubs:type_name -> tests.TestProtoSub.MySubsEntry
+	19, // 9: tests.TestProtoSubSub.int32Map:type_name -> tests.TestProtoSubSub.Int32MapEntry
 	6,  // 10: tests.TestDecoratedList.list:type_name -> tests.TestDecorated
-	18, // 11: tests.TestDecoratedList.metadata:type_name -> l8api.L8MetaData
-	15, // 12: tests.TestDecorated.labels:type_name -> tests.TestDecorated.LabelsEntry
+	25, // 11: tests.TestDecoratedList.metadata:type_name -> l8api.L8MetaData
+	20, // 12: tests.TestDecorated.labels:type_name -> tests.TestDecorated.LabelsEntry
 	7,  // 13: tests.TestDecorated.sub:type_name -> tests.TestDecoratedSub
 	7,  // 14: tests.TestDecorated.subs:type_name -> tests.TestDecoratedSub
-	16, // 15: tests.TestDecorated.sub_map:type_name -> tests.TestDecorated.SubMapEntry
-	17, // 16: tests.TestDecoratedSub.tags:type_name -> tests.TestDecoratedSub.TagsEntry
-	3,  // 17: tests.TestProto.MyString2ModelMapEntry.value:type_name -> tests.TestProtoSub
-	4,  // 18: tests.TestProtoSub.MySubsEntry.value:type_name -> tests.TestProtoSubSub
-	7,  // 19: tests.TestDecorated.SubMapEntry.value:type_name -> tests.TestDecoratedSub
-	20, // [20:20] is the sub-list for method output_type
-	20, // [20:20] is the sub-list for method input_type
-	20, // [20:20] is the sub-list for extension type_name
-	20, // [20:20] is the sub-list for extension extendee
-	0,  // [0:20] is the sub-list for field type_name
+	21, // 15: tests.TestDecorated.sub_map:type_name -> tests.TestDecorated.SubMapEntry
+	22, // 16: tests.TestDecoratedSub.tags:type_name -> tests.TestDecoratedSub.TagsEntry
+	11, // 17: tests.TestOperationalList.list:type_name -> tests.TestOperational
+	25, // 18: tests.TestOperationalList.metadata:type_name -> l8api.L8MetaData
+	12, // 19: tests.TestOperational.live:type_name -> tests.TestOperationalSub
+	23, // 20: tests.TestOperational.counters:type_name -> tests.TestOperational.CountersEntry
+	12, // 21: tests.TestOperational.info:type_name -> tests.TestOperationalSub
+	12, // 22: tests.TestOperational.items:type_name -> tests.TestOperationalSub
+	24, // 23: tests.TestOperational.item_map:type_name -> tests.TestOperational.ItemMapEntry
+	26, // 24: tests.TestOperationalTs.cpu:type_name -> l8api.L8TimeSeriesPoint
+	3,  // 25: tests.TestProto.MyString2ModelMapEntry.value:type_name -> tests.TestProtoSub
+	4,  // 26: tests.TestProtoSub.MySubsEntry.value:type_name -> tests.TestProtoSubSub
+	7,  // 27: tests.TestDecorated.SubMapEntry.value:type_name -> tests.TestDecoratedSub
+	12, // 28: tests.TestOperational.ItemMapEntry.value:type_name -> tests.TestOperationalSub
+	29, // [29:29] is the sub-list for method output_type
+	29, // [29:29] is the sub-list for method input_type
+	29, // [29:29] is the sub-list for extension type_name
+	29, // [29:29] is the sub-list for extension extendee
+	0,  // [0:29] is the sub-list for field type_name
 }
 
 func init() { file_tests_proto_init() }
@@ -1112,6 +1522,66 @@ func file_tests_proto_init() {
 				return nil
 			}
 		}
+		file_tests_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*TestOperationalList); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_tests_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*TestOperational); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_tests_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*TestOperationalSub); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_tests_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*TestOperationalKey); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_tests_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*TestOperationalTs); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -1119,7 +1589,7 @@ func file_tests_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_tests_proto_rawDesc,
 			NumEnums:      1,
-			NumMessages:   17,
+			NumMessages:   24,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
