@@ -21,6 +21,7 @@ option java_package = "com.shared.tests";
 option go_package = "./testtypes";
 
 import "api.proto";
+import "decorators.proto";
 
 enum TestEnum {
   ValueInvalid = 0;
@@ -60,4 +61,41 @@ message TestProtoSubSub {
   string myString = 1;
   int64 myInt64 = 2;
   map<int32, int32> int32Map = 3;
+}
+// Models with their decorators declared in the .proto (decorators.proto).
+// The primary key is DecoratedId then Region: the key order is the position,
+// not the field number.
+message TestDecoratedList {
+  repeated TestDecorated list = 1;
+  l8api.L8MetaData metadata = 2;
+}
+
+message TestDecorated {
+  string region = 1 [(l8reflect.primary_key) = 2];
+  string decorated_id = 2 [(l8reflect.primary_key) = 1];
+  string name = 3 [(l8reflect.unique_key) = 1];
+  string category = 4 [(l8reflect.non_unique_key) = 1];
+  int32 count = 5;
+  map<string, string> labels = 6 [(l8reflect.always_full) = true];
+  string secret = 7 [(l8reflect.aimask) = true];
+  TestDecoratedSub sub = 8 [(l8reflect.aimask) = true];
+  repeated TestDecoratedSub subs = 9;
+  map<string, TestDecoratedSub> sub_map = 10;
+}
+
+message TestDecoratedSub {
+  string sub_id = 1 [(l8reflect.primary_key) = 1];
+  string value = 2;
+  map<string, string> tags = 3 [(l8reflect.always_full) = true];
+}
+
+// Invalid models: a repeated and a missing key position.
+message TestDecoratedRepeatedPosition {
+  string first = 1 [(l8reflect.primary_key) = 1];
+  string second = 2 [(l8reflect.primary_key) = 1];
+}
+
+message TestDecoratedMissingPosition {
+  string first = 1 [(l8reflect.primary_key) = 1];
+  string third = 2 [(l8reflect.primary_key) = 3];
 }

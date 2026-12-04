@@ -9,6 +9,7 @@ PROTOS=(
     api.proto
     notification.proto
     reflect.proto
+    decorators.proto
     tests.proto
     web.proto
     system.proto
@@ -36,6 +37,7 @@ rm -rf ./testtypes
 pushd ../go > /dev/null
 find . -name "*.go" -type f -exec sed -i 's|"./types/l8services"|"github.com/saichler/l8types/go/types/l8services"|g' {} +
 find . -name "*.go" -type f -exec sed -i 's|"./types/l8api"|"github.com/saichler/l8types/go/types/l8api"|g' {} +
+find . -name "*.go" -type f -exec sed -i 's|"./types/l8reflect"|"github.com/saichler/l8types/go/types/l8reflect"|g' {} +
 popd > /dev/null
 
 # --- Rust bindings ---

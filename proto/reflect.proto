@@ -78,16 +78,10 @@ enum L8DecoratorType {
   Unique = 2;
   // Non-unique indexed field - for efficient lookups without uniqueness
   NonUnique = 3;
-  // Display title field - shown as the entity label in UIs
-  Title = 4;
-  // Editor hint - specifies custom editor component
-  Editor = 5;
   // Skip nested inspection - don't recurse into this field
   NoNestedInspection = 6;
-  // Completely ignore this field in processing
-  Ignore = 7;
-  // Ignore specific attributes within this field
-  IgnoreAttr = 8;
   // Always serialize/send the full value (no delta compression)
   AlwaysFull = 9;
+  // Never sent to the LLM in clear text by the chat agent
+  Aimask = 10;
 }
