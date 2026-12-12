@@ -50,7 +50,8 @@ func (this *Message) Unmarshal(data []byte, resources IResources) (interface{}, 
 	this.aaaId = string(body[pAaaId:pSequence])
 	this.sequence = Bytes2UInt32(body[pSequence:pTimeout])
 	this.timeout = Bytes2UInt16(body[pTimeout:pRequestReply])
-	this.request, this.reply = BoolOf(body[pRequestReply])
+	this.request, this.reply = BoolOf(body[pRequestReply] &^ MultiPartFlag)
+	multiPart := body[pRequestReply]&MultiPartFlag != 0
 
 	failMessageSize := int(body[pFailMessageSize])
 	pDataSize := pFailMessage + failMessageSize
@@ -62,6 +63,7 @@ func (this *Message) Unmarshal(data []byte, resources IResources) (interface{}, 
 	// Copy data slice to allow GC of the decrypted body buffer
 	this.data = append([]byte(nil), body[pData:pTrId]...)
 
+	pMpId := pTrId
 	if this.tr_state != NotATransaction {
 		pTrErrMsgSize := pTrId + sUuid
 		this.tr_id = string(body[pTrId:pTrErrMsgSize])
@@ -82,6 +84,15 @@ func (this *Message) Unmarshal(data []byte, resources IResources) (interface{}, 
 		this.tr_timeout = Bytes2Long(body[pTrTimeout:pTrReplica])
 		this.tr_replica = body[pTrReplica]
 		this.tr_isReplica = body[pTrIsReplica] == 1
+		pMpId = pTrIsReplica + sByte
+	}
+
+	if multiPart {
+		pMpIndex := pMpId + sUint32
+		pMpCount := pMpIndex + sUint16
+		this.mp_id = Bytes2UInt32(body[pMpId:pMpIndex])
+		this.mp_index = Bytes2UInt16(body[pMpIndex:pMpCount])
+		this.mp_count = Bytes2UInt16(body[pMpCount : pMpCount+sUint16])
 	}
 
 	return nil, nil

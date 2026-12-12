@@ -81,6 +81,10 @@ func Bools(request, reply bool) byte {
 	return result
 }
 
+// MultiPartFlag marks a multi-part message in the request/reply byte; bits 0
+// and 1 are request and reply.
+const MultiPartFlag byte = 4
+
 // BoolOf converts a byte to two booleans (optimized with bitwise operations)
 func BoolOf(b byte) (bool, bool) {
 	if b > 3 {

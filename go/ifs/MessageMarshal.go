@@ -73,6 +73,15 @@ func (this *Message) Marshal(any interface{}, resources IResources) ([]byte, err
 		bodySize = pEnd
 	}
 
+	// The multi-part block follows the body: after data, or after the
+	// transaction block in a transaction.
+	pMpId := bodySize
+	pMpIndex := pMpId + sUint32
+	pMpCount := pMpIndex + sUint16
+	if this.mp_count != 0 {
+		bodySize = pMpCount + sUint16
+	}
+
 	totalSize := PPriority + sByte + bodySize
 	result := make([]byte, totalSize)
 
@@ -91,6 +100,9 @@ func (this *Message) Marshal(any interface{}, resources IResources) ([]byte, err
 	copy(body[pSequence:pTimeout], UInt322Bytes(this.sequence))
 	copy(body[pTimeout:pRequestReply], UInt162Bytes(this.timeout))
 	body[pRequestReply] = Bools(this.request, this.reply)
+	if this.mp_count != 0 {
+		body[pRequestReply] |= MultiPartFlag
+	}
 	body[pFailMessageSize] = byte(failMessageSize)
 	copy(body[pFailMessage:pDataSize], this.failMessage)
 	copy(body[pDataSize:pData], UInt322Bytes(uint32(dataSize)))
@@ -111,6 +123,12 @@ func (this *Message) Marshal(any interface{}, resources IResources) ([]byte, err
 		} else {
 			body[pTrIsReplica] = 0
 		}
+	}
+
+	if this.mp_count != 0 {
+		copy(body[pMpId:pMpIndex], UInt322Bytes(this.mp_id))
+		copy(body[pMpIndex:pMpCount], UInt162Bytes(this.mp_index))
+		copy(body[pMpCount:pMpCount+sUint16], UInt162Bytes(this.mp_count))
 	}
 
 	bodyEnc, err := resources.Security().Encrypt(body)

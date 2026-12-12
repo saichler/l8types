@@ -52,6 +52,12 @@ type Message struct {
 	tr_timeout   int64  // Transaction timeout value
 	tr_replica   byte   // Replica number for replicated data
 	tr_isReplica bool   // True if this is a replica operation
+
+	// Multi-part fields (only used when mp_count != 0): a message whose data
+	// is too large is sent as mp_count parts, reassembled at the destination.
+	mp_id    uint32 // Groups the parts of one message (unique per source)
+	mp_index uint16 // This part's index, 0..mp_count-1
+	mp_count uint16 // Number of parts; 0 means not a multi-part message
 }
 
 // Init initializes all fields of the message. Used for creating a fully-configured message.
@@ -244,6 +250,30 @@ func (this *Message) SetAAAId(aaaId string) {
 
 func (this *Message) SetData(data []byte) {
 	this.data = data
+}
+
+func (this *Message) IsMultiPart() bool {
+	return this.mp_count != 0
+}
+
+func (this *Message) Mp_Id() uint32 {
+	return this.mp_id
+}
+
+func (this *Message) Mp_Index() uint16 {
+	return this.mp_index
+}
+
+func (this *Message) Mp_Count() uint16 {
+	return this.mp_count
+}
+
+// SetMultiPart marks the message as part index of count parts of message id.
+// A count of 0 clears it back to a regular message.
+func (this *Message) SetMultiPart(id uint32, index, count uint16) {
+	this.mp_id = id
+	this.mp_index = index
+	this.mp_count = count
 }
 
 func (this *Message) SetTr_State(trstate TransactionState) {

@@ -47,6 +47,9 @@ func (this *Message) Clone() *Message {
 	clone.tr_timeout = this.tr_timeout
 	clone.tr_replica = this.tr_replica
 	clone.tr_isReplica = this.tr_isReplica
+	clone.mp_id = this.mp_id
+	clone.mp_index = this.mp_index
+	clone.mp_count = this.mp_count
 	return clone
 }
 
