@@ -20,12 +20,12 @@ package nets
 
 import (
 	"errors"
-	"io"
 
 	"github.com/saichler/l8types/go/ifs"
 	"github.com/saichler/l8types/go/types/l8sysconfig"
 
 	"net"
+	"time"
 )
 
 // Read data from socket
@@ -56,13 +56,21 @@ func Read(conn net.Conn, config *l8sysconfig.L8SysConfig) ([]byte, error) {
 	return data, err
 }
 
-// ReadSize reads exactly 'size' bytes from the connection. io.ReadFull keeps
-// reading into the one buffer until it is full, so a message that arrives in
-// many TCP segments is read without extra allocations or copies.
+// ReadSize reads exactly 'size' bytes from the connection, reading fully into
+// one buffer: each partial read fills the rest of it, with no extra allocations
+// or copies. A read of 0 bytes waits a second before reading again.
 func ReadSize(size int, conn net.Conn, config *l8sysconfig.L8SysConfig) ([]byte, error) {
 	data := make([]byte, size)
-	if _, e := io.ReadFull(conn, data); e != nil {
-		return nil, errors.New("Failed to read data size:" + e.Error())
+	read := 0
+	for read < size {
+		n, e := conn.Read(data[read:])
+		if e != nil {
+			return nil, errors.New("Failed to read data size:" + e.Error())
+		}
+		if n == 0 {
+			time.Sleep(time.Second)
+		}
+		read += n
 	}
 	return data, nil
 }
