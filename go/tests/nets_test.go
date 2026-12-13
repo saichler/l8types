@@ -435,16 +435,16 @@ func TestReadSize(t *testing.T) {
 		}
 	})
 
-	t.Run("ReadErrorOnRecursiveCall", func(t *testing.T) {
+	t.Run("ReadErrorAfterPartialRead", func(t *testing.T) {
 		conn := &MockConnErrorOnSecondRead{
 			firstCallDone: false,
 		}
 
 		_, err := nets.ReadSize(10, conn, config)
 		if err == nil {
-			t.Error("Expected read error on recursive call")
+			t.Error("Expected read error after a partial read")
 		}
-		if !strings.Contains(err.Error(), "Failed to read packet size") {
+		if !strings.Contains(err.Error(), "simulated read error") {
 			t.Errorf("Expected packet size error, got: %v", err)
 		}
 	})
