@@ -328,6 +328,8 @@ message L8CsvExportRequest {
   string model_type = 1;      // Protobuf type name (e.g., "Employee")
   string service_name = 2;    // ServiceName constant (e.g., "Employee")
   int32 service_area = 3;     // ServiceArea (e.g., 30 for HCM)
+  L8Query query = 4;          // Optional: filter, columns, row limit and the requesting user (AaaId).
+                              // Empty = all records, all columns (today's behavior).
 }
 
 message L8CsvExportResponse {
