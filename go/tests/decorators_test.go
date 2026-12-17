@@ -131,3 +131,26 @@ func TestOperationalOptionInBindings(t *testing.T) {
 		t.Fatalf("expected Operational = 11, got %d", l8reflect.L8DecoratorType_Operational)
 	}
 }
+
+func TestSecretOptionInBindings(t *testing.T) {
+	cases := []struct {
+		msg   proto.Message
+		field string
+		want  bool
+	}{
+		{&testtypes.TestSecret{}, "password", true},
+		{&testtypes.TestSecret{}, "secret_id", false},
+		{&testtypes.TestSecretSub{}, "token", true},
+		{&testtypes.TestSecretKey{}, "key_id", true},
+	}
+	for _, c := range cases {
+		opts := fieldOptions(t, c.msg, c.field)
+		got := opts != nil && proto.GetExtension(opts, l8reflect.E_Secret).(bool)
+		if got != c.want {
+			t.Fatalf("%s: expected secret %v, got %v", c.field, c.want, got)
+		}
+	}
+	if l8reflect.L8DecoratorType_Secret != 12 {
+		t.Fatal("the Secret decorator type must be 12")
+	}
+}

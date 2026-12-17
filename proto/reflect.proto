@@ -86,4 +86,6 @@ enum L8DecoratorType {
   Aimask = 10;
   // Live state, never written to the database by the ORM
   Operational = 11;
+  // Never sent to a user, stored encrypted by the ORM
+  Secret = 12;
 }

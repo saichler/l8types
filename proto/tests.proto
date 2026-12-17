@@ -134,3 +134,23 @@ message TestOperationalTs {
   string ts_id = 1 [(l8reflect.primary_key) = 1];
   repeated l8api.L8TimeSeriesPoint cpu = 2 [(l8reflect.operational) = true];
 }
+
+message TestSecret {
+  string secret_id = 1 [(l8reflect.primary_key) = 1];
+  string name = 2;
+  string password = 3 [(l8reflect.secret) = true];
+  TestSecretSub info = 4;
+  repeated TestSecretSub items = 5;
+  map<string, TestSecretSub> item_map = 6;
+}
+
+message TestSecretSub {
+  string sub_id = 1 [(l8reflect.primary_key) = 1];
+  string value = 2;
+  string token = 3 [(l8reflect.secret) = true];
+}
+
+// Invalid model: a secret key field.
+message TestSecretKey {
+  string key_id = 1 [(l8reflect.primary_key) = 1, (l8reflect.secret) = true];
+}

@@ -48,4 +48,7 @@ extend google.protobuf.FieldOptions {
   // Live state, kept in the cache and the replicas: the ORM never writes it to
   // the database. Its column stays, always empty.
   bool  operational    = 50815;
+  // Never sent to a user: blanked in GET responses and in live pushes. The ORM
+  // stores it encrypted (string fields only).
+  bool  secret         = 50816;
 }
