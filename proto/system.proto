@@ -61,15 +61,21 @@ message L8RouteTable {
   map<string, string> rows = 1;
 }
 
-// L8ServiceData contains information about a service instance.
+// L8ServiceData contains information about the services of one node.
 // Used for service registration and discovery.
 message L8ServiceData {
-  // UUID of the node hosting this service
+  // UUID of the node hosting the services
   string service_uuid = 1;
+  // The services this message is about
+  repeated L8ServiceKey services = 2;
+  // True when this node was elected as the leader of the services
+  bool leader = 3;
+}
+
+// L8ServiceKey identifies a service.
+message L8ServiceKey {
   // Name of the service
-  string serviceName = 2;
+  string service_name = 1;
   // Area/partition of the service
-  int32 serviceArea = 3;
-  // True when this node was elected as the leader of the service
-  bool leader = 4;
+  int32 service_area = 2;
 }
