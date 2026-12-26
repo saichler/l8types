@@ -70,4 +70,6 @@ message L8ServiceData {
   string serviceName = 2;
   // Area/partition of the service
   int32 serviceArea = 3;
+  // True when this node was elected as the leader of the service
+  bool leader = 4;
 }
