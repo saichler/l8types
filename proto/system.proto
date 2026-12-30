@@ -64,12 +64,14 @@ message L8RouteTable {
 // L8ServiceData contains information about the services of one node.
 // Used for service registration and discovery.
 message L8ServiceData {
-  // UUID of the node hosting the services
+  // UUID of the vnic of the process hosting the services
   string service_uuid = 1;
   // The services this message is about
   repeated L8ServiceKey services = 2;
   // True when this node was elected as the leader of the services
   bool leader = 3;
+  // UUID of the vnet that the vnic is connected to
+  string vnet_uuid = 4;
 }
 
 // L8ServiceKey identifies a service.
